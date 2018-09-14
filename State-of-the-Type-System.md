@@ -3,7 +3,7 @@ This is a central place of documentation for the state of the implementation of 
 # TODO:
 - Types: float, double, bool
 - Improve ad-hoc polymorphism <-> subtype coercions:
-    - Currently we do  iterations of resolving subtypes and resolving type classes
+    - Currently we do 4 iterations of resolving subtypes and resolving type classes
 - Everything in the ticket
 - Substitution application is sort-of slow, maybe check for free vars in substitution first before calling replace on a type
 - Ctrl+f "TODO"
