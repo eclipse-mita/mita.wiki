@@ -58,6 +58,12 @@ f(b1, a1) instanceof (Unordered F_class hint (typeof b, typeof a)) resolving X
 
 ## Named Parameters
 
+### Order
+
+Restoring order should be easy enough: We only need it when resolving type classes, and at that point we have all functions resolved. We also know all types of all arguments. The only thing left is to make the argument sorting function more flexible to take a `List<T>` and a function `T -> Argument` instead of a `List<Argument>`.
+
+### Ambiguity
+
 Named parameters can be ambiguous. Consider for example:
 
 ```typescript
@@ -69,7 +75,7 @@ fn foo() {
 }
 ```
 
-Not only do we create a type class for `id`, we might also need to create one for `x`. On the other hand if the parameter is not ambiguous we actually get more information, since then only one function has this parameter. Sadly this information is inaccessible during constraint generation since the function might be in a different resource. However this can be considered during type class resolution.
+Not only do we create a type class for `id`, we might also need to create one for `x`. On the other hand if the parameter is not ambiguous we actually get more information, since then only one function has this parameter. Sadly this information is inaccessible during constraint generation since the function might be in a different resource. This could be considered during type class resolution, but it's probably not necessary.
 
 # TODO:
 - Types: float, double, bool are poorly handled, I only did ints so far. Should be straight forward though.
