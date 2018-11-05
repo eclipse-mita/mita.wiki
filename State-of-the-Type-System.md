@@ -1,5 +1,61 @@
 This is a central place of documentation for the state of the implementation of the [new type system](https://github.com/eclipse/mita/issues/50).
 
+# Ad-hoc polymorphism
+
+Writing the following functions:
+
+```typescript
+fn f(a: A, b: B): C {} // "name" is f__A_B
+fn f(d: D, e: E): F {} // "name" is f__C_D
+```
+
+Creates the following type information:
+
+```haskell
+f__A_B :: (A, B) -> C
+f__D_E :: (D, E) -> F
+class F_class (T1, T2) where
+  f :: T1 -> T2
+instance F_class ((A, B), C) where
+  f = f__A_B
+instance F_class ((D, E), F) where
+  f = f__D_E
+functionParameters.a :: A
+functionParameters.b :: B
+functionParameters.d :: D
+functionParameters.e :: E
+```
+Calling then works as follows (named parameters not yet implemented):
+
+```typescript
+f(a1, b1)
+f(b=b1, a=a1)
+```
+
+creates these constraints:
+
+```haskell
+(a1, b1) <: (a, b)
+f(a1, b1) :: F_class ((a, b), c) => c
+
+b1 <: (:t b) -- where :t is the type of the parameter b in f(b=...), resolved using the function parameter scope
+a1 <: (:t a)
+f(b=b1, a=a1) :: F_class (Unordered (b, a), c) => c
+```
+
+or a bit more verbose:
+
+```
+f(a1, b1) :: X
+(a1, b1), X instanceof F_class resolving X
+
+
+f(b=b1, a=a1) :: X
+b1 <: (typeof b)
+a1 <: (typeof a)
+f(b1, a1) instanceof (Unordered F_class hint (typeof b, typeof a)) resolving X
+```
+
 # TODO:
 - Types: float, double, bool are poorly handled, I only did ints so far. Should be straight forward though.
 - Improve ad-hoc polymorphism <-> subtype coercions:
