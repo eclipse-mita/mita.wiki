@@ -67,7 +67,7 @@ a1 <: Y
 
 ## Resolution
 
-Given a function type class constraint `(C, D) instanceof F_class` with these definitions (instances are stored besides the class during inference):
+Given a function type class constraint `(C, d) instanceof F_class` with these definitions (instances are stored besides the class during inference):
 ```haskell
 f__A_B :: A -> B
 f__x_D :: \x. x -> D
@@ -85,7 +85,9 @@ If any candidate is an exact match, use that, otherwise, for each candidate `f_*
 - if `C <: a` `f_*` is a valid candidate
 - if we can unify `C` and `a`, `f_*` is a valid candidate
 
-We then sort candidates by some distance measure to 
+We then sort valid candidates by some distance measure and take the least one to allow more specific instances to be taken before more general ones. Especially this makes universal functions like `id :: \x. x -> x` to be taken only if no explicit instance is available.
+
+After all of that we resolve the return type by adding a constraint `b <: d`.
 
 ## Named Parameters
 
