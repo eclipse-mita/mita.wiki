@@ -2,6 +2,8 @@ This is a central place of documentation for the state of the implementation of 
 
 # Ad-hoc polymorphism
 
+## Constraint Generation 
+
 Writing the following functions:
 
 ```typescript
@@ -9,7 +11,7 @@ fn f(a: A, b: B): C {} // "name" is f__A_B
 fn f(d: D, e: E): F {} // "name" is f__C_D
 ```
 
-Creates the following type information:
+Gives us the following type information:
 
 ```haskell
 f__A_B :: (A, B) -> C
@@ -25,6 +27,7 @@ functionParameters.b :: B
 functionParameters.d :: D
 functionParameters.e :: E
 ```
+
 Calling then works as follows (named parameters not yet implemented):
 
 ```typescript
@@ -46,14 +49,20 @@ f(b=b1, a=a1) :: F_class (Unordered (b, a), c) => c
 or a bit more verbose:
 
 ```
-f(a1, b1) :: X
-(a1, b1), X instanceof F_class resolving X
+newvar X, Y, Z
+f(a1, b1) :: Z
+a1 <: X
+b1 <: Y
+((X, Y), Z) instanceof F_class resolving Z
 
-
-f(b=b1, a=a1) :: X
-b1 <: (typeof b)
-a1 <: (typeof a)
-f(b1, a1) instanceof (Unordered F_class hint (typeof b, typeof a)) resolving X
+// respectively 
+newvar X, Y, Z
+f(b=b1, a=a1) :: Z
+(typeof b) = X
+(typeof a) = Y
+b1 <: X
+a1 <: Y
+((X, Y), Z) unordered_arguments_instanceof F_class resolving Z
 ```
 
 ## Named Parameters
