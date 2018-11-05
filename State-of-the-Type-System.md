@@ -84,6 +84,7 @@ If any candidate is an exact match, use that, otherwise, for each candidate `f_*
 - if `f_*` is a type scheme (`\x. x -> D`), instantiate it
 - if `C <: a` `f_*` is a valid candidate
 - if we can unify `C` and `a`, `f_*` is a valid candidate
+- otherwise discard it
 
 We then sort valid candidates by some distance measure and take the least one to allow more specific instances to be taken before more general ones. Especially this makes universal functions like `id :: \x. x -> x` to be taken only if no explicit instance is available.
 
