@@ -16,8 +16,8 @@ Gives us the following type information:
 ```haskell
 f__A_B :: (A, B) -> C
 f__D_E :: (D, E) -> F
-class F_class (T1, T2) where
-  f :: T1 -> T2
+class F_class (a, b) where
+  f :: a -> b
 instance F_class ((A, B), C) where
   f = f__A_B
 instance F_class ((D, E), F) where
@@ -64,6 +64,28 @@ b1 <: X
 a1 <: Y
 ((X, Y), Z) unordered_arguments_instanceof F_class resolving Z
 ```
+
+## Resolution
+
+Given a function type class constraint `(C, D) instanceof F_class` with these definitions (instances are stored besides the class during inference):
+```haskell
+f__A_B :: A -> B
+f__x_D :: \x. x -> D
+
+class F_class (a, b) where
+  f :: a -> b
+instance F_class (A, B) where
+  f = f__A_B
+instance F_class (x, D) where
+  f = f__x_D
+```
+
+If any candidate is an exact match, use that, otherwise, for each candidate `f_* :: a -> b`: 
+- if `f_*` is a type scheme (`\x. x -> D`), instantiate it
+- if `C <: a` `f_*` is a valid candidate
+- if we can unify `C` and `a`, `f_*` is a valid candidate
+
+We then sort candidates by some distance measure to 
 
 ## Named Parameters
 
