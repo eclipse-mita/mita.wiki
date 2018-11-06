@@ -62,7 +62,7 @@ f(b=b1, a=a1) :: Z
 (typeof a) = Y
 b1 <: X
 a1 <: Y
-((X, Y), Z) unordered_arguments_instanceof F_class resolving Z
+(Unordered("b"=X, "a"=Y), Z) instanceof F_class resolving Z
 ```
 
 ## Resolution
