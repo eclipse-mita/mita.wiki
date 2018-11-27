@@ -122,7 +122,5 @@ Not only do we create a type class for `id`, we might also need to create one fo
 - Ctrl+f "Todo"
 - Ctrl+f "right now"
 
-# Notes:
-PreventRecursionAdapter in org.eclipse.mita.base.typesystem.infra.MitaResourceSet is there since if you call eContainer on a proxy it tries to resolve it, loading the resource etc. This is done even though we didn't *install* proxies: the objects still get marked as such. One thing we should do here is actually unmark proxies as soon as we resolve. Right now the method `resolveReference` in ProgramConstraintFactory does *set* the reference if it finds only one candidate, but it doesn't resolve the proxy status. This probably isn't a good idea though since there might be more than one reference...
 
 
