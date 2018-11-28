@@ -117,6 +117,7 @@ Named deconstructors, i.e. `is(anyVec.vec2d -> a=x, b=y) {...}` are fairly easy:
 For unnamed deconstruction, i,e, `is(anyVec.vec2d -> a, b) {...}` we assert `(a, b) <: anyVec.vec2d`. *This means that you need to bind everything with unnamed deconstruction*.
 
 # TODO:
+- Optional parameters
 - Improve ad-hoc polymorphism <-> subtype coercions:
     - Currently we do 10 iterations of resolving subtypes and resolving type classes
     - Find a better criterion when to stop
