@@ -111,13 +111,19 @@ fn foo() {
 
 Not only do we create a type class for `id`, we might also need to create one for `x`. On the other hand if the parameter is not ambiguous we actually get more information, since then only one function has this parameter. Sadly this information is inaccessible during constraint generation since the function might be in a different resource. This could be considered during type class resolution, but it's probably not necessary.
 
+### Named Deconstructors
+Named deconstructors, i.e. `is(anyVec.vec2d -> a=x, b=y) {...}` are fairly easy: we just get the type var of `x` and `y` and assert `typeof a <: typeof x`.
+
+For unnamed deconstruction, i,e, `is(anyVec.vec2d -> a, b) {...}` we assert `(a, b) <: anyVec.vec2d`. *This means that you need to bind everything with unnamed deconstruction*.
+
 # TODO:
-- Named deconstruction (i.e. `is(anyVec.vec2d -> a=x, b=y) {...}`)
-- Types: float, double, bool are poorly handled, I only did ints so far. Should be straight forward though.
 - Improve ad-hoc polymorphism <-> subtype coercions:
-    - Currently we do 4 iterations of resolving subtypes and resolving type classes
-    - Find a better criteria on when to stop
+    - Currently we do 10 iterations of resolving subtypes and resolving type classes
+    - Find a better criterion when to stop
 - Everything in the ticket
+- Tests
+- Transformation stages
+- Compilation
 - Substitution application is sort-of slow, maybe check for free vars in substitution first before calling replace on a type
 - Ctrl+f "TODO"
 - Ctrl+f "Todo"
